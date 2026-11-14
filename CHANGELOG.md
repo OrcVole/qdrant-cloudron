@@ -1,5 +1,25 @@
 # Changelog
 
+[1.0.8]
+
+- Upstream Qdrant v1.20.0 to v1.20.1. Patch release, no data format changes, migrations or removals in the
+  notes. Faster HNSW builds for large segments (upstream milestone 56), and a fix for HNSW index builds being up
+  to 3x slower on hosts with many cores, a regression in v1.20.0 (PR #11343). Filters with several
+  conditions are much faster on cold on-disk payload indexes, HNSW search on cold on-disk storage does half
+  the reads (PR #10743), and Turbo8 and Turbo16 quantization is about 2x faster (PR #11429).
+- Fixes: slow collection reads and shard snapshots no longer block cluster state updates (PR #11461,
+  PR #11018); a copy-on-write flush cycle could flush moved points in the wrong order (PR #11400); updating a
+  collection with an unchanged optimizer config now triggers optimizers (PR #11453);
+  `optimizers_overwrite.max_optimization_threads` is no longer ignored when the collection config sets it to
+  0 (PR #10014); group-by no longer returns empty results when many points have unsupported group values
+  (PR #11370); recommend with the best score strategy uses the right score threshold for Euclid distance
+  (PR #11350); panics fixed in the Greek stemmer (PR #11395) and on an empty multi-dense vector in internal
+  query requests (PR #9955); very long tokens no longer stall full-text indexing with stemming (PR #11401).
+- Changed behaviour: `geo_distance` now uses the nearest point when a field holds several geo points
+  (PR #11329).
+- Security: snapshot telemetry of collections a collection-scoped JWT has no access to is now hidden
+  (PR #11477). This package enables JWT and role-based access control, so scoped tokens are affected.
+
 [1.0.7]
 
 - Upstream Qdrant v1.19.2 to v1.20.0. New BM25 scoring on the full-text index, TurboQuant `turbo8` and

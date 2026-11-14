@@ -6,8 +6,8 @@
   "description": "file://DESCRIPTION.md",
   "changelog": "file://CHANGELOG.md",
   "icon": "file://logo.png",
-  "version": "1.0.7",
-  "upstreamVersion": "v1.20.0",
+  "version": "1.0.8",
+  "upstreamVersion": "v1.20.1",
   "healthCheckPath": "/healthz",
   "httpPort": 6333,
   "tcpPorts": {
@@ -60,6 +60,6 @@
   "packagerUrl": "https://github.com/OrcVole/qdrant-cloudron",
   "manifestVersion": 2,
   "minBoxVersion": "9.1.0",
-  "dockerImage": "ghcr.io/orcvole/qdrant-cloudron@sha256:4f1c41da7de5f97f09b73b08c57ca07de27bb6e18d5a412089f471c16afcd895",
+  "dockerImage": "ghcr.io/orcvole/qdrant-cloudron@sha256:59ad28c32ca516b6699376a7b92329a91f761f5cef6c6c7bec8ce4a8a6d31591",
   "iconUrl": "https://raw.githubusercontent.com/OrcVole/qdrant-cloudron/main/logo.png"
 }
