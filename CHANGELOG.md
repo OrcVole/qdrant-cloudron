@@ -1,5 +1,18 @@
 # Changelog
 
+[1.0.9]
+
+- Note: Cloudron 10.2.0 refuses requests over 100 MiB for this app, so a larger snapshot cannot be uploaded
+  through the web address.
+- Upstream Qdrant v1.20.1 to v1.20.2. Patch release; the notes list no data format changes, migrations or
+  removals. Batch searches that apply the same filter to the same vector are much faster (PR #11533).
+- Changed default: HNSW graphs are built with the classic algorithm again, so `ef_construct` tunes graph
+  quality on large segments (PR #11553). Only version 1.0.8 shipped the other builder (PiPNN) as upstream's
+  default; graphs it built keep working, as the format is the same.
+- Fixes: a collection config without `ef_construct` now loads, which keeps a later downgrade from 1.21
+  working (PR #11555); a new peer can join a cluster right after a leader election (PR #11408; this package
+  runs a single node).
+
 [1.0.8]
 
 - Upstream Qdrant v1.20.0 to v1.20.1. Patch release, no data format changes, migrations or removals in the
