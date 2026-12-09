@@ -5,23 +5,23 @@
 # See docs/UPGRADING.md before changing it (the storage-format and linkage gates apply).
 #
 # Qdrant ships as a single dynamically linked binary built on Debian bookworm, which requires
-# glibc >= 2.36. cloudron/base:6.0.1 provides glibc 2.43, which satisfies it. The match is
+# glibc >= 2.36. cloudron/base:6.0.2 provides glibc 2.43, which satisfies it. The match is
 # looser than a Chainguard build, but every version bump must still re-run the linkage gate
 # (docs/RELEASING.md), because a future Qdrant build could raise the glibc floor and would
 # then fail at runtime on this base, not at build time.
 
-ARG QDRANT_VERSION=v1.20.2
+ARG QDRANT_VERSION=v1.20.3
 
 # --- Stage 1: the official upstream image, used only as a source for the binary and assets --
-# Pinned by digest (resolved 2026-11-28). Tag v1.20.2 resolves to this digest.
-FROM docker.io/qdrant/qdrant:v1.20.2@sha256:d277592721d2e3b73f9b797b53cf05e6a5bb2134f6d13fdbda4ca51782afbcac AS upstream
+# Pinned by digest (resolved 2026-12-09). Tag v1.20.3 resolves to this digest.
+FROM docker.io/qdrant/qdrant:v1.20.3@sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649 AS upstream
 
 # --- Stage 2: the Cloudron app image -------------------------------------------------------
 # The final stage must be this exact base so the Cloudron file manager, web terminal, and log
-# viewer work. Tag 6.0.1 resolves to this digest (Ubuntu 26.04, glibc 2.43).
-FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
+# viewer work. Tag 6.0.2 resolves to this digest (Ubuntu 26.04, glibc 2.43).
+FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
 
-# cloudron/base:6.0.1 already provides gosu, jq, curl, tini, ca-certificates, coreutils,
+# cloudron/base:6.0.2 already provides gosu, jq, curl, tini, ca-certificates, coreutils,
 # and openssl. Qdrant needs no extra runtime tools: it is a single binary, and its dashboard
 # operates the database through the API rather than rewriting the server config file, so
 # unlike some packages this one needs no YAML-rewriting helper at boot.
@@ -44,7 +44,7 @@ ENV QDRANT_VERSION=${QDRANT_VERSION}
 
 # Linkage gate (Gate 1, docs/RELEASING.md): fail the BUILD if the binary cannot resolve its
 # shared libraries or its required glibc on this base, and confirm it executes. This passes on
-# base 6.0.1 (glibc 2.43); it guards against a future base downgrade or an upstream toolchain
+# base 6.0.2 (glibc 2.43); it guards against a future base downgrade or an upstream toolchain
 # bump that raises the glibc floor.
 RUN set -eux; \
     ldd /app/code/qdrant; \

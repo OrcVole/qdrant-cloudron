@@ -1,5 +1,29 @@
 # Changelog
 
+[1.0.10]
+
+- Base image cloudron/base 6.0.2 (Ubuntu security updates).
+- Upstream Qdrant v1.20.2 to v1.20.3. Patch release; the notes list no data format changes, migrations or
+  removals. Sparse vector search is 1.7x to 4.9x faster (PR #11678, PR #11736), filters are faster
+  (PR #11737, PR #11739, PR #11481), and upserts over points in optimized segments no longer read the old
+  point from disk (PR #11675).
+- Security: a stack overflow crash on deeply nested REST prefetches and filters is fixed (PR #11690);
+  unauthenticated gRPC health checks have a message size limit (PR #11681); a snapshot restore validates
+  sparse indexes and rejects product quantization data with a wrong centroid count, so a crafted snapshot
+  cannot write out of bounds (PR #11818, PR #11689); the StorageRead gRPC API needs `extras` access
+  (PR #11649, PR #11740); payloads nested deeper than 100 levels are rejected (PR #11706, PR #11710); a
+  use-after-free after a failed memory map resize is fixed (PR #11650); point payloads and vectors are no
+  longer written to logs (PR #11814).
+- Fixes: filters that combine `should` and `min_should` returned points that did not match `min_should`
+  (PR #11606); ordered queries dropped rows of points with several values in the `order_by` field
+  (PR #11742); a shard restored from a snapshot now runs optimizers without waiting for a write
+  (PR #11755); collection snapshots taken while a shard key is created can be restored (PR #11705); high
+  memory use of filtered search on cold on-disk payload indexes, a regression in v1.20.1, is fixed
+  (PR #11560). Several cluster and resharding fixes apply only to distributed mode; this package runs a
+  single node.
+- Not used by this package: TLS certificate checks for snapshot URLs (PR #11713) and the internal gRPC
+  snapshot recovery switch (PR #11703), because snapshot recovery from a URL stays disabled here.
+
 [1.0.9]
 
 - Note: Cloudron 10.2.0 refuses requests over 100 MiB for this app, so a larger snapshot cannot be uploaded
