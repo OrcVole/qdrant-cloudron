@@ -20,14 +20,14 @@ data risk. Read this before changing the pin.
 The package declares `minBoxVersion 9.1.0`. This is the floor of the community versions-url install
 channel, not of the software. The channel requires the `iconUrl` manifest field, and `iconUrl`
 requires box 9.1.0 (a versions-url manifest without `iconUrl` fails validation), so there is no
-8.3.0-compatible versions-url manifest. The Qdrant binary and `cloudron/base:6.0.2` run on Cloudron
+8.3.0-compatible versions-url manifest. The Qdrant binary and `cloudron/base:6.0.3` run on Cloudron
 8.3 and up; to install on a box below 9.1.0, build from source on the server (`cloudron install` from
 a clone of this repository), which uses the `file://logo.png` icon and does not require `iconUrl`.
 
 ## Current pin
 
-- Upstream: `v1.20.3`, `qdrant/qdrant:v1.20.3@sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649`.
-- Base: `cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b`.
+- Upstream: `v1.21.0`, `qdrant/qdrant:v1.21.0@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23`.
+- Base: `cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979`.
 
 ## Storage format and the one-way migration (read first)
 
@@ -64,7 +64,7 @@ ldd /app/code/qdrant     # every line must resolve, no "not found"
 
 If either fails, raise the `cloudron/base` pin to a digest that provides the required glibc, re-run,
 and only then continue. At the current pin the binary needs at most glibc 2.39 and links libc, libm,
-libgcc_s, libunwind, and liblzma, all present on base 6.0.2.
+libgcc_s, libunwind, and liblzma, all present on base 6.0.3.
 
 ### Gate 2: update survival (real `cloudron update`)
 

@@ -93,8 +93,8 @@ in the manifest is our own semver and moves independently.
 
 | Component | Pin |
 |---|---|
-| Qdrant (upstream) | `v1.20.3`, image `qdrant/qdrant:v1.20.3@sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649` |
-| Cloudron base | `cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b` (Ubuntu 26.04, glibc 2.43) |
+| Qdrant (upstream) | `v1.21.0`, image `qdrant/qdrant:v1.21.0@sha256:2cbc4543e574deb7df55e41eea0acfe577765ed5c3eebd850e9b6000466aeb23` |
+| Cloudron base | `cloudron/base:6.0.3@sha256:ea744c8ea9444a4a04a5e73de8e9dff6e40c69f6c7d1992147e7674710d00979` (Ubuntu 26.04, glibc 2.43) |
 
 The qdrant binary requires glibc not newer than 2.39 at this pin and is dynamically linked against
 `libc`, `libm`, `libgcc_s`, `libunwind`, and `liblzma`, all present on the base. The Dockerfile runs

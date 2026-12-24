@@ -1,5 +1,25 @@
 # Changelog
 
+[1.0.11]
+
+- Base image cloudron/base 6.0.3.
+- Upstream Qdrant v1.20.3 to v1.21.0 (includes v1.20.4, a distributed-mode fix).
+- Large segments are now built with PiPNN instead of HNSW insertion (`indexing_algorithm: auto`), which is several
+  times faster. Nothing is rebuilt on update; existing collections move over as their segments are rebuilt. Set
+  `indexing_algorithm: hnsw` to keep the old method (PR #11820).
+- Collections created on 1.21 can be rolled back only to 1.20.2 or later (PR #11554).
+- Requests are validated more strictly: payloads over 100 and prefetches over 64 levels of nesting are refused, as are
+  NaN or infinite vector values; a request may create at most 1000 shards or named vectors (PR #12024, PR #12121,
+  PR #12032, PR #12046, PR #12047).
+- Greek stemming was corrected: if you use the snowball stemmer with `language: greek`, recreate those full-text
+  indexes and re-ingest server-side BM25 vectors (PR #11396).
+- Security: an out-of-bounds read in MMR queries (PR #11937) and out-of-memory crashes from malicious snapshots are
+  fixed (PR #12009, PR #12010, PR #12013); damaged snapshot data is rejected instead of crashing (PR #12022,
+  PR #12026, PR #12027); full snapshot paths outside the storage directory are refused (PR #12018); the web UI renders
+  notification messages as plain text (qdrant-web-ui PR #497); vulnerable dependencies were updated.
+- New, off by default: rejecting JWTs without an `access` claim (`service.jwt_require_access_claim`) and a separate JWT
+  signing secret (`service.jwt_secret`) (PR #12069, PR #12070).
+
 [1.0.10]
 
 - Base image cloudron/base 6.0.2 (Ubuntu security updates).
